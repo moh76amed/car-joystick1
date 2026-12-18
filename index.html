@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>جويستيك السيارة</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e9bff">
 <style>
   :root { --bg:#0b1220; --panel:#131d33; --accent:#2e9bff; --ok:#2ecc71; --bad:#e74c3c; --warn:#f1c40f; --text:#e8eefc; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -193,6 +195,13 @@ holdButton('flash', 'T', 'U');   // تنبيه ضوئي
 function releaseAll() { release(); holdTimers.forEach(f => f()); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
 window.addEventListener('blur', releaseAll);
+</script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
 </script>
 </body>
 </html>
